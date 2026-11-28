@@ -24,7 +24,7 @@
     /* Fila 4 (R G B) */ C14, B13, C13, \
     /* Fila 5 (R G B) */ B15, B14, D3 \
 }
-#define SN32F2XX_RGB_MATRIX_COL_PINS {A8,  A9,  A10,  A11, A12, A13,  A14,  A15,  B0, B1, B2, B3, B4, B5}
+// #define SN32F2XX_RGB_MATRIX_COL_PINS {A8,  A9,  A10,  A11, A12, A13,  A14,  A15,  B0, B1, B2, B3, B4, B5}
 
 
 

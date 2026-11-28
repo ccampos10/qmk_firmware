@@ -402,22 +402,32 @@ bool rgb_matrix_indicators_user(void) {
     if (IS_LAYER_ON(VLA)) {
         sn32f2xx_set_color_all(0x00,0x00,0x00);
 
-        // fix led color error
-        sn32f2xx_set_color(0, 0x01, 0x01, 0x01);
-        sn32f2xx_set_color(14, 0x01, 0x01, 0x01);
-        sn32f2xx_set_color(28, 0x01, 0x01, 0x01);
-        sn32f2xx_set_color(41, 0x01, 0x01, 0x01);
-        sn32f2xx_set_color(53, 0x01, 0x01, 0x01);
+        // fix led color error. Esto enciende una columna con un color blanco leve, para que la luz verde encienda
+        // sn32f2xx_set_color(0, 0x01, 0x01, 0x01);
+        // sn32f2xx_set_color(14, 0x01, 0x01, 0x01);
+        // sn32f2xx_set_color(28, 0x01, 0x01, 0x01);
+        // sn32f2xx_set_color(41, 0x01, 0x01, 0x01);
+        // sn32f2xx_set_color(53, 0x01, 0x01, 0x01);
 
 
-        sn32f2xx_set_color(28, RGB_GREEN);
-        sn32f2xx_set_color(31, RGB_GREEN);
-        sn32f2xx_set_color(32, RGB_GREEN);
-        sn32f2xx_set_color(34, RGB_GREEN);
-        sn32f2xx_set_color(35, RGB_GREEN);
-        sn32f2xx_set_color(36, RGB_GREEN);
-        sn32f2xx_set_color(37, RGB_GREEN);
-        // sn32f2xx_flush();
+        sn32f2xx_set_color(28, 0xf0, 0xf0, 0x00);
+
+        sn32f2xx_set_color(29, 0xf0, 0xf0, 0x00);
+        sn32f2xx_set_color(30, 0xf0, 0xf0, 0x00);
+
+        sn32f2xx_set_color(31, 0xf0, 0xf0, 0x00);
+        sn32f2xx_set_color(32, 0xf0, 0xf0, 0x00);
+        
+        sn32f2xx_set_color(33, 0xf0, 0xf0, 0x00);
+
+        sn32f2xx_set_color(34, 0xf0, 0xf0, 0x00);
+        sn32f2xx_set_color(35, 0xf0, 0xf0, 0x00);
+        sn32f2xx_set_color(36, 0xf0, 0xf0, 0x00);
+        sn32f2xx_set_color(37, 0xf0, 0xf0, 0x00);
+
+        sn32f2xx_set_color(38, 0xf0, 0xf0, 0x00);
+        sn32f2xx_set_color(39, 0xf0, 0xf0, 0x00);
+        sn32f2xx_set_color(40, 0xf0, 0xf0, 0x00);
     }
 
     // return rgb_matrix_check_finished_leds(led_max);

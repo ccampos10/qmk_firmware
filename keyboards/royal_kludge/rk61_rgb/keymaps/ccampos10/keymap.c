@@ -18,7 +18,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 #include QMK_KEYBOARD_H
 #include "raw_hid.h"
-#include "animations.h"
 
 #define CAPS_LOCK_LED   28
 #define NUM_LOCK_LED    32

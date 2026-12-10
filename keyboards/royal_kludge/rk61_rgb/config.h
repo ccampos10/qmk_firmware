@@ -16,8 +16,6 @@
 
 #pragma once
 
-#include "animations.h"
-
 /* RGB matrix configuration can't be fully expressed in JSON as of now */
 #define SN32F2XX_RGB_MATRIX_ROW_PINS { \
     /* Fila 1 (R G B) */ C5, C6, C4, \

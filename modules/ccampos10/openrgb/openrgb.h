@@ -4,6 +4,11 @@
  * Copyright 2025 Christopher Courtney, aka Drashna Jael're  (@drashna) <drashna@live.com>
  * Copyright 2026 Adam Honse <calcprogrammer1@gmail.com>
  *
+ * This module was copied from the original repository:
+ * https://gitlab.com/OpenRGBDevelopers/QMK-OpenRGB
+ *
+ * Original commit: 2e27589c74a14e3ff79ffa7adeedab0a591813e3
+ *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 2 of the License, or

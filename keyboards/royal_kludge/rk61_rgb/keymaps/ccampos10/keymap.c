@@ -250,7 +250,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 void send_smart_light_codes(uint8_t code) {
-    uint8_t data[32] = {0};
+    uint8_t data[RAW_EPSIZE] = {0};
     data[0] = 0x47;
     data[1] = 0x43;
     data[2] = code;

@@ -3,6 +3,12 @@
  * Copyright 2021 Neneya
  * Copyright 2025 Christopher Courtney, aka Drashna Jael're  (@drashna) <drashna@live.com>
  * Copyright 2026 Adam Honse <calcprogrammer1@gmail.com>
+ * Copyright 2026 Guillermo Campos <ccampos.pisis10@gmail.com>
+ *
+ * This module was copied from the original repository:
+ * https://gitlab.com/OpenRGBDevelopers/QMK-OpenRGB
+ *
+ * Original commit: 2e27589c74a14e3ff79ffa7adeedab0a591813e3
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -388,10 +394,10 @@ void openrgb_get_mode_info(void) {
         mode = 0;
     }
     else {
-        // Correct for some reordered modes (Rainbow Moving Chevron, Cycle Out In, Cycle Out In Dual)
-        if (mode == 15) mode = 17;
-        else if (mode == 16) mode = 15;
-        else if (mode == 17) mode = 16;
+        // // Correct for some reordered modes (Rainbow Moving Chevron, Cycle Out In, Cycle Out In Dual)
+        // if (mode == 15) mode = 17;
+        // else if (mode == 16) mode = 15;
+        // else if (mode == 17) mode = 16;
 
         mode = mode;
     }
@@ -457,11 +463,6 @@ void openrgb_get_enabled_modes(void) {
     raw_hid_buffer[0] = OPENRGB_GET_ENABLED_MODES;
     const uint8_t size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
     for (int mode = 0; mode < size; mode++) {
-        // Correct for some reordered modes (Rainbow Moving Chevron, Cycle Out In, Cycle Out In Dual)
-        // if (mode == 15) mode = 16;
-        // else if (mode == 16) mode = 17;
-        // else if (mode == 17) mode = 15;
-
         raw_hid_buffer[mode + 1] = openrgb_rgb_matrix_effects_indexes[mode];
     }
 }
@@ -543,57 +544,3 @@ void openrgb_direct_mode_set_leds(uint8_t *data) {
         g_openrgb_direct_mode_colors[color_idx].b = data[data_idx + 5];
     }
 }
-
-/*
-QMK_OPENRGB_MODE_OPENRGB_DIRECT,            01  00
-QMK_OPENRGB_MODE_SOLID_COLOR,               02  01
-QMK_OPENRGB_MODE_ALPHA_MOD,                 
-QMK_OPENRGB_MODE_GRADIENT_UP_DOWN,          
-QMK_OPENRGB_MODE_GRADIENT_LEFT_RIGHT,       
-QMK_OPENRGB_MODE_BREATHING,                 06  02
-QMK_OPENRGB_MODE_BAND_SAT,                  
-QMK_OPENRGB_MODE_BAND_VAL,                  08  03
-QMK_OPENRGB_MODE_BAND_PINWHEEL_SAT,         
-QMK_OPENRGB_MODE_BAND_PINWHEEL_VAL,         
-QMK_OPENRGB_MODE_BAND_SPIRAL_SAT,           
-QMK_OPENRGB_MODE_BAND_SPIRAL_VAL,           0c  04
-QMK_OPENRGB_MODE_CYCLE_ALL,                 
-QMK_OPENRGB_MODE_CYCLE_LEFT_RIGHT,          0e  05
-QMK_OPENRGB_MODE_CYCLE_UP_DOWN,             0f  06
-QMK_OPENRGB_MODE_CYCLE_OUT_IN,              10  07
-QMK_OPENRGB_MODE_CYCLE_OUT_IN_DUAL,         
-QMK_OPENRGB_MODE_RAINBOW_MOVING_CHEVRON,    12  08
-QMK_OPENRGB_MODE_CYCLE_PINWHEEL,            
-QMK_OPENRGB_MODE_CYCLE_SPIRAL,              14  09
-QMK_OPENRGB_MODE_DUAL_BEACON,               15  0A
-QMK_OPENRGB_MODE_RAINBOW_BEACON,            
-QMK_OPENRGB_MODE_RAINBOW_PINWHEELS,         
-QMK_OPENRGB_MODE_RAINDROPS,                 
-QMK_OPENRGB_MODE_JELLYBEAN_RAINDROPS,       19  0B
-QMK_OPENRGB_MODE_HUE_BREATHING,             1a  0C
-QMK_OPENRGB_MODE_HUE_PENDULUM,              
-QMK_OPENRGB_MODE_HUE_WAVE,                  
-QMK_OPENRGB_MODE_TYPING_HEATMAP,            1d  0D
-QMK_OPENRGB_MODE_DIGITAL_RAIN,              
-QMK_OPENRGB_MODE_SOLID_REACTIVE_SIMPLE,     1f  0E
-QMK_OPENRGB_MODE_SOLID_REACTIVE,            20  0F
-QMK_OPENRGB_MODE_SOLID_REACTIVE_WIDE,       
-QMK_OPENRGB_MODE_SOLID_REACTIVE_MULTIWIDE,  22  10
-QMK_OPENRGB_MODE_SOLID_REACTIVE_CROSS,      23  11
-QMK_OPENRGB_MODE_SOLID_REACTIVE_MULTICROSS, 24  12
-QMK_OPENRGB_MODE_SOLID_REACTIVE_NEXUS,      
-QMK_OPENRGB_MODE_SOLID_REACTIVE_MULTINEXUS, 26  13
-QMK_OPENRGB_MODE_SPLASH,                    
-QMK_OPENRGB_MODE_MULTISPLASH,               
-QMK_OPENRGB_MODE_SOLID_SPLASH,              
-QMK_OPENRGB_MODE_SOLID_MULTISPLASH,         
-QMK_OPENRGB_MODE_PIXEL_RAIN,                2b  14
-QMK_OPENRGB_MODE_PIXEL_FLOW,                2c  15
-QMK_OPENRGB_MODE_PIXEL_FRACTAL,             2d  16  
-                                            2e  17
-                                            2f  18
-                                            30  19
-                                            31  1A
-                                            33  1B
-
-*/

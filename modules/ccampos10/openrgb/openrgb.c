@@ -130,7 +130,7 @@ static const uint8_t openrgb_rgb_matrix_effects_indexes[] = {
 #if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_SOLID_REACTIVE_SIMPLE
     31,
 #endif
-#if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined RGB_MATRIX_SOLID_REACTIVE
+#if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_SOLID_REACTIVE
     32,
 #endif
 #if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_SOLID_REACTIVE_WIDE
@@ -162,138 +162,136 @@ static const uint8_t openrgb_rgb_matrix_effects_indexes[] = {
 #endif
 #if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_SOLID_MULTISPLASH
     42,
+#endif
+// Estos no estan en OpenRGB
+#ifndef DISABLE_RGB_MATRIX_FLOWER_BLOOMING
+    43,
+#endif
+#ifndef DISABLE_RGB_MATRIX_PIXEL_RAIN
+    44,
+#endif
+#ifndef DISABLE_RGB_MATRIX_PIXEL_FLOW
+    45,
+#endif
+#ifndef DISABLE_RGB_MATRIX_PIXEL_FRACTAL
+    46,
+#endif
+#ifndef DISABLE_RGB_MATRIX_STARLIGHT
+    47,
+#endif
+#ifndef DISABLE_RGB_MATRIX_STARLIGHT_SMOOTH
+    48,
+#endif
+#ifndef DISABLE_RGB_MATRIX_STARLIGHT_DUAL_HUE
+    49,
+#endif
+#ifndef DISABLE_RGB_MATRIX_STARLIGHT_DUAL_SAT
+    50,
+#endif
+#ifndef DISABLE_RGB_MATRIX_RIVERFLOW
+    51,
 #endif
 };
 
-/*
-// Direct Mode
-    1,
-// Solid Color
-    2,
-#ifndef DISABLE_RGB_MATRIX_ALPHAS_MODS
-    3,
-#endif
-#ifndef DISABLE_RGB_MATRIX_GRADIENT_UP_DOWN
-    4,
-#endif
-#ifndef DISABLE_RGB_MATRIX_GRADIENT_LEFT_RIGHT
-    5,
-#endif
-#ifndef DISABLE_RGB_MATRIX_BREATHING
-    6,
-#endif
-#ifndef DISABLE_RGB_MATRIX_BAND_SAT
-    7,
-#endif
-#ifndef DISABLE_RGB_MATRIX_BAND_VAL
-    8,
-#endif
-#ifndef DISABLE_RGB_MATRIX_BAND_PINWHEEL_SAT
-    9,
-#endif
-#ifndef DISABLE_RGB_MATRIX_BAND_PINWHEEL_VAL
-    10,
-#endif
-#ifndef DISABLE_RGB_MATRIX_BAND_SPIRAL_SAT
-    11,
-#endif
-#ifndef DISABLE_RGB_MATRIX_BAND_SPIRAL_VAL
-    12,
-#endif
-#ifndef DISABLE_RGB_MATRIX_CYCLE_ALL
-    13,
-#endif
-#ifndef DISABLE_RGB_MATRIX_CYCLE_LEFT_RIGHT
-    14,
-#endif
-#ifndef DISABLE_RGB_MATRIX_CYCLE_UP_DOWN
-    15,
-#endif
-#ifndef DISABLE_RGB_MATRIX_CYCLE_OUT_IN
-    16,
-#endif
-#ifndef DISABLE_RGB_MATRIX_CYCLE_OUT_IN_DUAL
-    17,
-#endif
-#ifndef DISABLE_RGB_MATRIX_RAINBOW_MOVING_CHEVRON
-    18,
-#endif
-#ifndef DISABLE_RGB_MATRIX_CYCLE_PINWHEEL
-    19,
-#endif
-#ifndef DISABLE_RGB_MATRIX_CYCLE_SPIRAL
-    20,
-#endif
-#ifndef DISABLE_RGB_MATRIX_DUAL_BEACON
-    21,
-#endif
-#ifndef DISABLE_RGB_MATRIX_RAINBOW_BEACON
-    22,
-#endif
-#ifndef DISABLE_RGB_MATRIX_RAINBOW_PINWHEELS
-    23,
-#endif
-#ifndef DISABLE_RGB_MATRIX_RAINDROPS
-    24,
-#endif
-#ifndef DISABLE_RGB_MATRIX_JELLYBEAN_RAINDROPS
-    25,
-#endif
-#ifndef DISABLE_RGB_MATRIX_HUE_BREATHING
-    26,
-#endif
-#ifndef DISABLE_RGB_MATRIX_HUE_PENDULUM
-    27,
-#endif
-#ifndef DISABLE_RGB_MATRIX_HUE_WAVE
-    28,
-#endif
-#if defined(RGB_MATRIX_FRAMEBUFFER_EFFECTS) && !defined(DISABLE_RGB_MATRIX_TYPING_HEATMAP)
-    29,
-#endif
-#if defined(RGB_MATRIX_FRAMEBUFFER_EFFECTS) && !defined(DISABLE_RGB_MATRIX_DIGITAL_RAIN)
-    30,
-#endif
-#if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_SOLID_REACTIVE_SIMPLE
-    31,
-#endif
-#if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined RGB_MATRIX_SOLID_REACTIVE
-    32,
-#endif
-#if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_SOLID_REACTIVE_WIDE
-    33,
-#endif
-#if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_SOLID_REACTIVE_MULTIWIDE
-    34,
-#endif
-#if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_SOLID_REACTIVE_CROSS
-    35,
-#endif
-#if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_SOLID_REACTIVE_MULTICROSS
-    36,
-#endif
-#if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_SOLID_REACTIVE_NEXUS
-    37,
-#endif
-#if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_SOLID_REACTIVE_MULTINEXUS
-    38,
-#endif
-#if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_SPLASH
-    39,
-#endif
-#if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_MULTISPLASH
-    40,
-#endif
-#if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_SOLID_SPLASH
-    41,
-#endif
-#if defined RGB_MATRIX_KEYREACTIVE_ENABLED && !defined DISABLE_RGB_MATRIX_SOLID_MULTISPLASH
-    42,
-#endif
-*/
-
 // HID data buffer for holding packets
 static uint8_t raw_hid_buffer[RAW_EPSIZE];
+
+const uint8_t *find_ptr_effect(const uint8_t *lista, size_t size, uint8_t valor) {
+    // busqueda binaria
+    size_t izquierda = 0;
+    size_t derecha = size;
+
+    while (izquierda < derecha) {
+        size_t medio = izquierda + (derecha - izquierda) / 2;
+
+        if (lista[medio] == valor) {
+            return &lista[medio];
+        }
+
+        if (lista[medio] < valor) {
+            izquierda = medio + 1;
+        } else {
+            derecha = medio;
+        }
+    }
+
+    if (izquierda == 0) {
+        return NULL;
+    }
+
+    return &lista[izquierda - 1];
+}
+
+void fix_mode(uint8_t *mode) {
+    uint8_t definidos = 0;
+    #ifndef DISABLE_RGB_MATRIX_CYCLE_OUT_IN
+        definidos++;
+    #endif
+    #ifndef DISABLE_RGB_MATRIX_CYCLE_OUT_IN_DUAL
+        definidos++;
+    #endif
+    #ifndef DISABLE_RGB_MATRIX_RAINBOW_MOVING_CHEVRON
+        if (openrgb_rgb_matrix_effects_indexes[*mode] == 16 || openrgb_rgb_matrix_effects_indexes[*mode] == 17) {
+            *mode = *mode + 1;
+            return;
+        }
+        else if (openrgb_rgb_matrix_effects_indexes[*mode] == 18) {
+            *mode = *mode - definidos;
+            return;
+        }
+    #endif
+
+    #ifndef DISABLE_RGB_MATRIX_FLOWER_BLOOMING
+        if (openrgb_rgb_matrix_effects_indexes[*mode] == 43) {
+            size_t size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
+            const uint8_t *ptr = find_ptr_effect(openrgb_rgb_matrix_effects_indexes, size, 23);
+            *mode = ptr - openrgb_rgb_matrix_effects_indexes;
+            *mode = *mode + 1;
+            return;
+        }
+        if (openrgb_rgb_matrix_effects_indexes[*mode] >= 24 && openrgb_rgb_matrix_effects_indexes[*mode] <= 28) {
+            *mode = *mode + 1;
+            return;
+        }
+    #endif
+
+    definidos = 0;
+    #ifndef DISABLE_RGB_MATRIX_PIXEL_RAIN
+        if (openrgb_rgb_matrix_effects_indexes[*mode] == 44) {
+            size_t size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
+            const uint8_t *ptr = find_ptr_effect(openrgb_rgb_matrix_effects_indexes, size, 28);
+            *mode = ptr - openrgb_rgb_matrix_effects_indexes;
+            *mode = *mode + 2;
+            return;
+        }
+        definidos++;
+    #endif
+    #ifndef DISABLE_RGB_MATRIX_PIXEL_FLOW
+        if (openrgb_rgb_matrix_effects_indexes[*mode] == 45) {
+            size_t size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
+            const uint8_t *ptr = find_ptr_effect(openrgb_rgb_matrix_effects_indexes, size, 28);
+            *mode = ptr - openrgb_rgb_matrix_effects_indexes;
+            *mode = *mode + definidos + 2;
+            return;
+        }
+        definidos++;
+    #endif
+    #ifndef DISABLE_RGB_MATRIX_PIXEL_FRACTAL
+        if (openrgb_rgb_matrix_effects_indexes[*mode] == 46) {
+            size_t size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
+            const uint8_t *ptr = find_ptr_effect(openrgb_rgb_matrix_effects_indexes, size, 28);
+            *mode = ptr - openrgb_rgb_matrix_effects_indexes;
+            *mode = *mode + definidos + 2;
+            return;
+        }
+        definidos++;
+    #endif
+
+    if (openrgb_rgb_matrix_effects_indexes[*mode] >= 29 && openrgb_rgb_matrix_effects_indexes[*mode] <= 42) {
+        *mode = *mode + definidos + 1;
+        return;
+    }
+}
 
 // Function for handling received data
 void raw_hid_receive(uint8_t *data, uint8_t length) {
@@ -460,9 +458,9 @@ void openrgb_get_enabled_modes(void) {
     const uint8_t size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
     for (int mode = 0; mode < size; mode++) {
         // Correct for some reordered modes (Rainbow Moving Chevron, Cycle Out In, Cycle Out In Dual)
-        if (mode == 15) mode = 16;
-        else if (mode == 16) mode = 17;
-        else if (mode == 17) mode = 15;
+        // if (mode == 15) mode = 16;
+        // else if (mode == 16) mode = 17;
+        // else if (mode == 17) mode = 15;
 
         raw_hid_buffer[mode + 1] = openrgb_rgb_matrix_effects_indexes[mode];
     }
@@ -486,10 +484,7 @@ void openrgb_set_mode(uint8_t *data) {
 
     // Adjust mode offset
     if (mode > 0) {
-        // Correct for some reordered modes (Rainbow Moving Chevron, Cycle Out In, Cycle Out In Dual)
-        if (mode == 15) mode = 16;
-        else if (mode == 16) mode = 17;
-        else if (mode == 17) mode = 15;
+        fix_mode(&mode);
 
         if (save == 1) {
             rgb_matrix_mode(mode);
@@ -548,3 +543,57 @@ void openrgb_direct_mode_set_leds(uint8_t *data) {
         g_openrgb_direct_mode_colors[color_idx].b = data[data_idx + 5];
     }
 }
+
+/*
+QMK_OPENRGB_MODE_OPENRGB_DIRECT,            01  00
+QMK_OPENRGB_MODE_SOLID_COLOR,               02  01
+QMK_OPENRGB_MODE_ALPHA_MOD,                 
+QMK_OPENRGB_MODE_GRADIENT_UP_DOWN,          
+QMK_OPENRGB_MODE_GRADIENT_LEFT_RIGHT,       
+QMK_OPENRGB_MODE_BREATHING,                 06  02
+QMK_OPENRGB_MODE_BAND_SAT,                  
+QMK_OPENRGB_MODE_BAND_VAL,                  08  03
+QMK_OPENRGB_MODE_BAND_PINWHEEL_SAT,         
+QMK_OPENRGB_MODE_BAND_PINWHEEL_VAL,         
+QMK_OPENRGB_MODE_BAND_SPIRAL_SAT,           
+QMK_OPENRGB_MODE_BAND_SPIRAL_VAL,           0c  04
+QMK_OPENRGB_MODE_CYCLE_ALL,                 
+QMK_OPENRGB_MODE_CYCLE_LEFT_RIGHT,          0e  05
+QMK_OPENRGB_MODE_CYCLE_UP_DOWN,             0f  06
+QMK_OPENRGB_MODE_CYCLE_OUT_IN,              10  07
+QMK_OPENRGB_MODE_CYCLE_OUT_IN_DUAL,         
+QMK_OPENRGB_MODE_RAINBOW_MOVING_CHEVRON,    12  08
+QMK_OPENRGB_MODE_CYCLE_PINWHEEL,            
+QMK_OPENRGB_MODE_CYCLE_SPIRAL,              14  09
+QMK_OPENRGB_MODE_DUAL_BEACON,               15  0A
+QMK_OPENRGB_MODE_RAINBOW_BEACON,            
+QMK_OPENRGB_MODE_RAINBOW_PINWHEELS,         
+QMK_OPENRGB_MODE_RAINDROPS,                 
+QMK_OPENRGB_MODE_JELLYBEAN_RAINDROPS,       19  0B
+QMK_OPENRGB_MODE_HUE_BREATHING,             1a  0C
+QMK_OPENRGB_MODE_HUE_PENDULUM,              
+QMK_OPENRGB_MODE_HUE_WAVE,                  
+QMK_OPENRGB_MODE_TYPING_HEATMAP,            1d  0D
+QMK_OPENRGB_MODE_DIGITAL_RAIN,              
+QMK_OPENRGB_MODE_SOLID_REACTIVE_SIMPLE,     1f  0E
+QMK_OPENRGB_MODE_SOLID_REACTIVE,            20  0F
+QMK_OPENRGB_MODE_SOLID_REACTIVE_WIDE,       
+QMK_OPENRGB_MODE_SOLID_REACTIVE_MULTIWIDE,  22  10
+QMK_OPENRGB_MODE_SOLID_REACTIVE_CROSS,      23  11
+QMK_OPENRGB_MODE_SOLID_REACTIVE_MULTICROSS, 24  12
+QMK_OPENRGB_MODE_SOLID_REACTIVE_NEXUS,      
+QMK_OPENRGB_MODE_SOLID_REACTIVE_MULTINEXUS, 26  13
+QMK_OPENRGB_MODE_SPLASH,                    
+QMK_OPENRGB_MODE_MULTISPLASH,               
+QMK_OPENRGB_MODE_SOLID_SPLASH,              
+QMK_OPENRGB_MODE_SOLID_MULTISPLASH,         
+QMK_OPENRGB_MODE_PIXEL_RAIN,                2b  14
+QMK_OPENRGB_MODE_PIXEL_FLOW,                2c  15
+QMK_OPENRGB_MODE_PIXEL_FRACTAL,             2d  16  
+                                            2e  17
+                                            2f  18
+                                            30  19
+                                            31  1A
+                                            33  1B
+
+*/

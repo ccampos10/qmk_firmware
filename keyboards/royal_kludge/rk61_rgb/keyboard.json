@@ -6,7 +6,7 @@
     "usb": {
         "vid": "0x0C45",
         "pid": "0x8016",
-        "device_version": "0.2.1"
+        "device_version": "0.2.2"
     },
     "dynamic_keymap": {
         "layer_count": 5
@@ -15,39 +15,23 @@
         "audio": false,
         "backlight": false,
         "bootmagic": true,
-        "command": false,
-        "console": false,
+        // "command": false,
+        // "console": false,
         "extrakey": true,
         "mousekey": false,
         "nkro": true,
         "rgb_matrix": true
     },
-    "debounce": 5,
+    // "debounce": 5,
     "development_board": "sn32f240b_shared_matrix",
     "diode_direction": "COL2ROW",
     "matrix_pins": {
         "cols": [ "A8",  "A9",  "A10",  "A11", "A12", "A13",  "A14",  "A15",  "B0", "B1", "B2", "B3", "B4", "B5" ],
         "rows": [ "D11", "D10", "D9",  "D8", "D7" ]
     },
-
+    "modules": ["ccampos10/openrgb"],
 
     "rgb_matrix": {
-        "animations": {
-            "band_val" : true,
-            "cycle_left_right" : true,
-            "cycle_pinwheel" : true,
-            "cycle_spiral" : true,
-            "splash" : true,
-            "typing_heatmap" : true,
-            "band_spiral_val" : true,
-            "cycle_all" : true,
-            "cycle_up_down" : true,
-            "rainbow_moving_chevron" : true,
-            "cycle_out_in" : true,
-            "hue_wave" : true,
-            "starlight" : true,
-            "riverflow" : true
-        },
         "driver": "sn32f2xx",
         "layout": [
             { "matrix":[0, 0],  "flags":4,  "x":0,   "y":0 },
@@ -111,7 +95,7 @@
             { "matrix":[4, 1],  "flags":4, "x":22,  "y":64 },
             { "matrix":[4, 2],  "flags":4, "x":42,  "y":64 },
             { "matrix":[4, 6],  "flags":4, "x":102, "y":64 },
-            { "matrix":[4, 9], "flags":4, "x":162, "y":64 },
+            { "matrix":[4, 9],  "flags":4, "x":162, "y":64 },
             { "matrix":[4, 10], "flags":4, "x":182, "y":64 },
             { "matrix":[4, 11], "flags":4, "x":202, "y":64 },
             { "matrix":[4, 13], "flags":4, "x":222, "y":64 }
@@ -182,10 +166,10 @@
                 { "matrix":[4, 1],  "x":1.25,  "y":4, "w":1.25 },
                 { "matrix":[4, 2],  "x":2.5,   "y":4, "w":1.25 },
                 { "matrix":[4, 6],  "x":3.75,  "y":4, "w":6.25 },
-                { "matrix":[4, 9], "x":10,    "y":4, "w":1.25 },
+                { "matrix":[4, 9],  "x":10,    "y":4, "w":1.25 },
                 { "matrix":[4, 10], "x":11.25, "y":4, "w":1.25 },
                 { "matrix":[4, 11], "x":12.5,  "y":4, "w":1.25 },
-                { "matrix":[4, 13], "x":13.75, "y":4, "w":1.25 }
+                { "matrix":[4, 13], "x":13.75, "y":4, "w":1.25, "label": "FN" }
             ]
         }
     }

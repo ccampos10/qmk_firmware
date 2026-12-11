@@ -16,6 +16,8 @@
 
 #pragma once
 
+#include "animations.h"
+
 /* RGB matrix configuration can't be fully expressed in JSON as of now */
 #define SN32F2XX_RGB_MATRIX_ROW_PINS { \
     /* Fila 1 (R G B) */ C5, C6, C4, \
@@ -28,7 +30,7 @@
 #define RGB_MATRIX_SLEEP
 // #define RGB_MATRIX_HUE_STEP 8
 #define RGB_MATRIX_VAL_STEP 32
-#define RGB_MATRIX_SPD_STEP 16
+// #define RGB_MATRIX_SPD_STEP 16
 
 /* Configure the effects:                                              */
 #define RGB_MATRIX_TYPING_HEATMAP_DECREASE_DELAY_MS 50

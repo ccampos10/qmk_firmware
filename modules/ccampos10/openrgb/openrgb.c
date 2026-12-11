@@ -35,7 +35,7 @@
 #    error "RAW_ENABLE is not enabled"
 #endif
 #if RAW_EPSIZE != 64
-#   error "RAW_EPSIZE is not 64"
+#    error "RAW_EPSIZE is not 64"
 #endif
 
 ASSERT_COMMUNITY_MODULES_MIN_API_VERSION(1, 1, 1);
@@ -45,9 +45,9 @@ RGB g_openrgb_direct_mode_colors[RGB_MATRIX_LED_COUNT] = {0};
 
 // Mode index list
 static const uint8_t openrgb_rgb_matrix_effects_indexes[] = {
-// Direct Mode
+    // Direct Mode
     1,
-// Solid Color
+    // Solid Color
     2,
 #ifndef DISABLE_RGB_MATRIX_ALPHAS_MODS
     3,
@@ -205,7 +205,7 @@ static uint8_t raw_hid_buffer[RAW_EPSIZE];
 const uint8_t *find_ptr_effect(const uint8_t *lista, size_t size, uint8_t valor) {
     // busqueda binaria
     size_t izquierda = 0;
-    size_t derecha = size;
+    size_t derecha   = size;
 
     while (izquierda < derecha) {
         size_t medio = izquierda + (derecha - izquierda) / 2;
@@ -230,68 +230,67 @@ const uint8_t *find_ptr_effect(const uint8_t *lista, size_t size, uint8_t valor)
 
 void fix_mode(uint8_t *mode) {
     uint8_t definidos = 0;
-    #ifndef DISABLE_RGB_MATRIX_CYCLE_OUT_IN
-        definidos++;
-    #endif
-    #ifndef DISABLE_RGB_MATRIX_CYCLE_OUT_IN_DUAL
-        definidos++;
-    #endif
-    #ifndef DISABLE_RGB_MATRIX_RAINBOW_MOVING_CHEVRON
-        if (openrgb_rgb_matrix_effects_indexes[*mode] == 16 || openrgb_rgb_matrix_effects_indexes[*mode] == 17) {
-            *mode = *mode + 1;
-            return;
-        }
-        else if (openrgb_rgb_matrix_effects_indexes[*mode] == 18) {
-            *mode = *mode - definidos;
-            return;
-        }
-    #endif
+#ifndef DISABLE_RGB_MATRIX_CYCLE_OUT_IN
+    definidos++;
+#endif
+#ifndef DISABLE_RGB_MATRIX_CYCLE_OUT_IN_DUAL
+    definidos++;
+#endif
+#ifndef DISABLE_RGB_MATRIX_RAINBOW_MOVING_CHEVRON
+    if (openrgb_rgb_matrix_effects_indexes[*mode] == 16 || openrgb_rgb_matrix_effects_indexes[*mode] == 17) {
+        *mode = *mode + 1;
+        return;
+    } else if (openrgb_rgb_matrix_effects_indexes[*mode] == 18) {
+        *mode = *mode - definidos;
+        return;
+    }
+#endif
 
-    #ifndef DISABLE_RGB_MATRIX_FLOWER_BLOOMING
-        if (openrgb_rgb_matrix_effects_indexes[*mode] == 43) {
-            size_t size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
-            const uint8_t *ptr = find_ptr_effect(openrgb_rgb_matrix_effects_indexes, size, 23);
-            *mode = ptr - openrgb_rgb_matrix_effects_indexes;
-            *mode = *mode + 1;
-            return;
-        }
-        if (openrgb_rgb_matrix_effects_indexes[*mode] >= 24 && openrgb_rgb_matrix_effects_indexes[*mode] <= 28) {
-            *mode = *mode + 1;
-            return;
-        }
-    #endif
+#ifndef DISABLE_RGB_MATRIX_FLOWER_BLOOMING
+    if (openrgb_rgb_matrix_effects_indexes[*mode] == 43) {
+        size_t         size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
+        const uint8_t *ptr  = find_ptr_effect(openrgb_rgb_matrix_effects_indexes, size, 23);
+        *mode               = ptr - openrgb_rgb_matrix_effects_indexes;
+        *mode               = *mode + 1;
+        return;
+    }
+    if (openrgb_rgb_matrix_effects_indexes[*mode] >= 24 && openrgb_rgb_matrix_effects_indexes[*mode] <= 28) {
+        *mode = *mode + 1;
+        return;
+    }
+#endif
 
     definidos = 0;
-    #ifndef DISABLE_RGB_MATRIX_PIXEL_RAIN
-        if (openrgb_rgb_matrix_effects_indexes[*mode] == 44) {
-            size_t size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
-            const uint8_t *ptr = find_ptr_effect(openrgb_rgb_matrix_effects_indexes, size, 28);
-            *mode = ptr - openrgb_rgb_matrix_effects_indexes;
-            *mode = *mode + 2;
-            return;
-        }
-        definidos++;
-    #endif
-    #ifndef DISABLE_RGB_MATRIX_PIXEL_FLOW
-        if (openrgb_rgb_matrix_effects_indexes[*mode] == 45) {
-            size_t size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
-            const uint8_t *ptr = find_ptr_effect(openrgb_rgb_matrix_effects_indexes, size, 28);
-            *mode = ptr - openrgb_rgb_matrix_effects_indexes;
-            *mode = *mode + definidos + 2;
-            return;
-        }
-        definidos++;
-    #endif
-    #ifndef DISABLE_RGB_MATRIX_PIXEL_FRACTAL
-        if (openrgb_rgb_matrix_effects_indexes[*mode] == 46) {
-            size_t size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
-            const uint8_t *ptr = find_ptr_effect(openrgb_rgb_matrix_effects_indexes, size, 28);
-            *mode = ptr - openrgb_rgb_matrix_effects_indexes;
-            *mode = *mode + definidos + 2;
-            return;
-        }
-        definidos++;
-    #endif
+#ifndef DISABLE_RGB_MATRIX_PIXEL_RAIN
+    if (openrgb_rgb_matrix_effects_indexes[*mode] == 44) {
+        size_t         size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
+        const uint8_t *ptr  = find_ptr_effect(openrgb_rgb_matrix_effects_indexes, size, 28);
+        *mode               = ptr - openrgb_rgb_matrix_effects_indexes;
+        *mode               = *mode + 2;
+        return;
+    }
+    definidos++;
+#endif
+#ifndef DISABLE_RGB_MATRIX_PIXEL_FLOW
+    if (openrgb_rgb_matrix_effects_indexes[*mode] == 45) {
+        size_t         size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
+        const uint8_t *ptr  = find_ptr_effect(openrgb_rgb_matrix_effects_indexes, size, 28);
+        *mode               = ptr - openrgb_rgb_matrix_effects_indexes;
+        *mode               = *mode + definidos + 2;
+        return;
+    }
+    definidos++;
+#endif
+#ifndef DISABLE_RGB_MATRIX_PIXEL_FRACTAL
+    if (openrgb_rgb_matrix_effects_indexes[*mode] == 46) {
+        size_t         size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
+        const uint8_t *ptr  = find_ptr_effect(openrgb_rgb_matrix_effects_indexes, size, 28);
+        *mode               = ptr - openrgb_rgb_matrix_effects_indexes;
+        *mode               = *mode + definidos + 2;
+        return;
+    }
+    definidos++;
+#endif
 
     if (openrgb_rgb_matrix_effects_indexes[*mode] >= 29 && openrgb_rgb_matrix_effects_indexes[*mode] <= 42) {
         *mode = *mode + definidos + 1;
@@ -387,13 +386,12 @@ void openrgb_get_device_info(void) {
 
 // OPENRGB_GET_MODE_INFO
 void openrgb_get_mode_info(void) {
-    const HSV   hsv_color   = rgb_matrix_get_hsv();
-    uint8_t     mode        = rgb_matrix_get_mode();
+    const HSV hsv_color = rgb_matrix_get_hsv();
+    uint8_t   mode      = rgb_matrix_get_mode();
 
-    if(mode == RGB_MATRIX_COMMUNITY_MODULE_OPENRGB_DIRECT) {
+    if (mode == RGB_MATRIX_COMMUNITY_MODULE_OPENRGB_DIRECT) {
         mode = 0;
-    }
-    else {
+    } else {
         // // Correct for some reordered modes (Rainbow Moving Chevron, Cycle Out In, Cycle Out In Dual)
         // if (mode == 15) mode = 17;
         // else if (mode == 16) mode = 15;
@@ -418,8 +416,8 @@ void openrgb_get_led_info(uint8_t *data) {
     raw_hid_buffer[0] = OPENRGB_GET_LED_INFO;
 
     for (uint8_t i = 0; i < number_leds; i++) {
-        const uint8_t led_idx = first_led + i;
-        const uint8_t data_idx  = i * 7;
+        const uint8_t led_idx  = first_led + i;
+        const uint8_t data_idx = i * 7;
 
         if (led_idx >= RGB_MATRIX_LED_COUNT) {
             raw_hid_buffer[data_idx + 3] = OPENRGB_FAILURE;
@@ -451,8 +449,7 @@ void openrgb_get_led_info(uint8_t *data) {
 
         if (col >= MATRIX_COLS || row >= MATRIX_ROWS) {
             raw_hid_buffer[data_idx + 7] = KC_NO;
-        }
-        else {
+        } else {
             raw_hid_buffer[data_idx + 7] = keymap_key_to_keycode(0, (keypos_t){.row = row, .col = col});
         }
     }
@@ -460,7 +457,7 @@ void openrgb_get_led_info(uint8_t *data) {
 
 // OPENRGB_GET_ENABLED_MODES
 void openrgb_get_enabled_modes(void) {
-    raw_hid_buffer[0] = OPENRGB_GET_ENABLED_MODES;
+    raw_hid_buffer[0]  = OPENRGB_GET_ENABLED_MODES;
     const uint8_t size = sizeof openrgb_rgb_matrix_effects_indexes / sizeof openrgb_rgb_matrix_effects_indexes[0];
     for (int mode = 0; mode < size; mode++) {
         raw_hid_buffer[mode + 1] = openrgb_rgb_matrix_effects_indexes[mode];
@@ -469,14 +466,14 @@ void openrgb_get_enabled_modes(void) {
 
 // OPENRGB_SET_MODE
 void openrgb_set_mode(uint8_t *data) {
-    uint8_t h           = data[1];
-    uint8_t s           = data[2];
-    uint8_t v           = data[3];
-    uint8_t mode        = data[4];
-    uint8_t speed       = data[5];
-    uint8_t save        = data[6];
+    uint8_t h     = data[1];
+    uint8_t s     = data[2];
+    uint8_t v     = data[3];
+    uint8_t mode  = data[4];
+    uint8_t speed = data[5];
+    uint8_t save  = data[6];
 
-    raw_hid_buffer[0]   = OPENRGB_SET_MODE;
+    raw_hid_buffer[0] = OPENRGB_SET_MODE;
 
     if (mode >= RGB_MATRIX_EFFECT_MAX) {
         raw_hid_buffer[RAW_EPSIZE - 2] = OPENRGB_FAILURE;
@@ -491,18 +488,15 @@ void openrgb_set_mode(uint8_t *data) {
             rgb_matrix_mode(mode);
             rgb_matrix_set_speed(speed);
             rgb_matrix_sethsv(h, s, v);
-        }
-        else {
+        } else {
             rgb_matrix_mode_noeeprom(mode);
             rgb_matrix_set_speed_noeeprom(speed);
             rgb_matrix_sethsv_noeeprom(h, s, v);
         }
-    }
-    else {
+    } else {
         if (save == 1) {
             rgb_matrix_mode(RGB_MATRIX_COMMUNITY_MODULE_OPENRGB_DIRECT);
-        }
-        else {
+        } else {
             rgb_matrix_mode_noeeprom(RGB_MATRIX_COMMUNITY_MODULE_OPENRGB_DIRECT);
         }
     }

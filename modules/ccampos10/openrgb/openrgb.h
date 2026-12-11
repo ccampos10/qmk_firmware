@@ -31,23 +31,23 @@
 
 // OpenRGB protocol command IDs
 enum openrgb_command_id {
-    OPENRGB_GET_PROTOCOL_VERSION        = 1,
-    OPENRGB_GET_QMK_VERSION             = 2,
-    OPENRGB_GET_DEVICE_INFO             = 3,
-    OPENRGB_GET_MODE_INFO               = 4,
-    OPENRGB_GET_LED_INFO                = 5,
-    OPENRGB_GET_ENABLED_MODES           = 6,
+    OPENRGB_GET_PROTOCOL_VERSION = 1,
+    OPENRGB_GET_QMK_VERSION      = 2,
+    OPENRGB_GET_DEVICE_INFO      = 3,
+    OPENRGB_GET_MODE_INFO        = 4,
+    OPENRGB_GET_LED_INFO         = 5,
+    OPENRGB_GET_ENABLED_MODES    = 6,
 
-    OPENRGB_SET_MODE                    = 7,
-    OPENRGB_DIRECT_MODE_SET_SINGLE_LED  = 8,
-    OPENRGB_DIRECT_MODE_SET_LEDS        = 9,
+    OPENRGB_SET_MODE                   = 7,
+    OPENRGB_DIRECT_MODE_SET_SINGLE_LED = 8,
+    OPENRGB_DIRECT_MODE_SET_LEDS       = 9,
 };
 
 // OpenRGB protocol response codes
 enum openrgb_responses {
-    OPENRGB_FAILURE                     = 25,
-    OPENRGB_SUCCESS                     = 50,
-    OPENRGB_END_OF_MESSAGE              = 100,
+    OPENRGB_FAILURE        = 25,
+    OPENRGB_SUCCESS        = 50,
+    OPENRGB_END_OF_MESSAGE = 100,
 };
 
 // Direct mode color buffer

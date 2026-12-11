@@ -15,14 +15,14 @@
         "audio": false,
         "backlight": false,
         "bootmagic": true,
-        "command": false,
-        "console": false,
+        // "command": false,
+        // "console": false,
         "extrakey": true,
         "mousekey": false,
         "nkro": true,
         "rgb_matrix": true
     },
-    "debounce": 5,
+    // "debounce": 5,
     "development_board": "sn32f240b_shared_matrix",
     "diode_direction": "COL2ROW",
     "matrix_pins": {

@@ -72,15 +72,15 @@ In your keyboard configuration, enable the animations of your choice. This modul
 | multispash                |  44    |  ✓              |
 | solid_splash              |  45    |  ✓              |
 | solid_multisplash         |  46    |  ✓              |
-| flower_blooming           |  24    |                 |
-| pixel_rain                |  30    |                 |
-| pixel_flow                |  31    |                 |
-| pixel_fractal             |  32    |                 |
-| starlight                 |  47    |                 |
-| starlight_smooth          |  48    |                 |
-| starlight_dual_hue        |  49    |                 |
-| starlight_dual_sat        |  50    |                 |
-| riverflow                 |  51    |                 |
+| flower_blooming           |  24    |  ✗              |
+| pixel_rain                |  30    |  ✗              |
+| pixel_flow                |  31    |  ✗              |
+| pixel_fractal             |  32    |  ✗              |
+| starlight                 |  47    |  ✗              |
+| starlight_smooth          |  48    |  ✗              |
+| starlight_dual_hue        |  49    |  ✗              |
+| starlight_dual_sat        |  50    |  ✗              |
+| riverflow                 |  51    |  ✗              |
 
 **Note 1:** OpenRGB does not recognize all animations available in QMK. However, this module exposes them regardless, making them available for reuse in custom software.
 

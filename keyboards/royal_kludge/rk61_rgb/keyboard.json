@@ -22,7 +22,7 @@
         "nkro": true,
         "rgb_matrix": true
     },
-    // "debounce": 5,
+    "debounce": 8,
     "development_board": "sn32f240b_shared_matrix",
     "diode_direction": "COL2ROW",
     "matrix_pins": {

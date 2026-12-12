@@ -6,7 +6,7 @@
     "usb": {
         "vid": "0x0C45",
         "pid": "0x8016",
-        "device_version": "0.2.2"
+        "device_version": "0.3.0"
     },
     "dynamic_keymap": {
         "layer_count": 5
